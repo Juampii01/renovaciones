@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor de video dentro de Influenup, maqueta</title>
+<meta name="claude:search" content="Maqueta estática de cómo se vería el editor de video dentro de la plataforma Influenup con la nueva estética. Son pantallas dibujadas, no un editor funcionando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f8;--surface:#fff;--ink:#0d1214;--muted:#5b676b;--line:#e2e7e8;--blue:#0098d4;--mint:#8cfbdf;--warn:#8a5a00;--warn-bg:#fff4d6;--display:'Poppins',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f10;--surface:#12181a;--ink:#eef3f4;--muted:#9aa8ab;--line:#222c2f;--blue:#38bdf0;--warn:#ffd37a;--warn-bg:#2b2310}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:600 18px var(--display);display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 35%,transparent)}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.hero{padding:56px 0 20px}
+.eyebrow{font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(32px,5.5vw,52px);margin:14px 0 16px;max-width:20ch}
+.hero p{max-width:64ch;color:var(--muted);font-size:18px}
+.note{margin-top:24px;background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;max-width:70ch}
+.note b{font-weight:600;margin-right:6px}
+.shot{padding:36px 0 8px}
+.shot h2{font-size:clamp(22px,3.2vw,30px);margin:8px 0 8px}
+.shot .cap{color:var(--muted);max-width:70ch;margin-bottom:18px;font-size:16px}
+.scal{width:100%;overflow-x:auto;overflow-y:hidden;border-radius:14px;border:1px solid var(--line);position:relative}
+.scal .stage{transform-origin:top left}
+.badge{position:absolute;z-index:3}
+footer{padding:48px 0 64px;color:var(--muted);font-size:14px}
+
+/* ===== plataforma (réplica de la estética nueva) ===== */
+.app{--a-bg:#000;--a-side:#141416;--a-top:#121214;--a-act:#212123;--a-card:#253036;--a-line:#1e2628;--a-cy:#87dce1;--a-gold:#e0b97e;--a-fg:#e8eef0;--a-mut:#8a9598;
+ width:1100px;height:640px;background:var(--a-bg);color:var(--a-fg);font:400 12px/1.4 'Poppins',system-ui,sans-serif;display:grid;grid-template-columns:196px 1fr;grid-template-rows:44px 1fr;position:relative;overflow:hidden}
+.app *{box-sizing:border-box}
+.a-top{grid-column:1/3;background:var(--a-top);border-bottom:1px solid var(--a-gold);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.a-top .l{display:flex;align-items:center;gap:14px}
+.a-logo{font:700 19px 'Poppins';letter-spacing:-.04em}.a-logo i{font-style:normal;color:var(--a-cy)}
+.a-ttl{font-weight:600;font-size:13px}
+.a-top .r{display:flex;align-items:center;gap:14px}
+.seg{display:flex;border:1px solid #2a2f31;border-radius:99px;padding:2px;font-size:11px;color:var(--a-mut)}
+.seg span{padding:3px 10px;border-radius:99px}.seg .on{background:#2a2f31;color:#fff;font-weight:600}
+.av{width:22px;height:22px;border-radius:50%;background:var(--a-cy);color:#06282b;font-weight:700;font-size:11px;display:grid;place-items:center}
+.a-side{background:var(--a-side);padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--a-line)}
+.a-side .it{white-space:nowrap;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;color:#cfd7d9;font-size:12px}
+.a-side .it.on{background:var(--a-act);color:#fff;font-weight:600}
+.a-side .it .ic{width:12px;height:12px;border:1.5px solid currentColor;border-radius:3px;opacity:.75;flex:none}
+.a-side .grp{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#6d777a;margin:12px 9px 4px}
+.a-side .new{margin-left:auto;font-size:8px;font-weight:700;background:var(--a-cy);color:#06282b;border-radius:99px;padding:1px 6px}
+.a-side .foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #232628;border-radius:9px}
+.a-side .foot b{display:block;font-size:11px;font-weight:600}.a-side .foot small{color:var(--a-mut);font-size:10px}
+.a-main{padding:16px 18px;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:12px}
+.hero-a{display:flex;align-items:stretch;background:#0e0f10;border:1px solid var(--a-line);height:150px;overflow:hidden;position:relative}
+.hero-a .big{font:700 66px/1 'Poppins';color:var(--a-cy);letter-spacing:-.05em;padding:26px 20px 0 22px;white-space:nowrap}
+.hero-a .big small{display:block;font:500 10px 'Poppins';letter-spacing:0;color:var(--a-mut);margin-top:6px}
+.hero-a .cy{margin-left:auto;width:62%;background:var(--a-cy);color:#06282b;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);padding:22px 24px 0 17%;display:flex;flex-direction:column}
+.hero-a .cy small{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero-a .cy h3{font-size:21px;margin:3px 0 4px;color:#04181a}
+.hero-a .cy p{font-size:11.5px;max-width:330px;color:#0e3438}
+.hero-a .cy .btn{position:absolute;right:20px;bottom:18px}
+.btn{background:#0a0b0c;color:#fff;font-weight:600;font-size:12px;padding:8px 16px;border-radius:3px;display:inline-block;white-space:nowrap}
+.btn.cy2{background:var(--a-cy);color:#06282b}
+.btn.ghost{background:transparent;border:1px solid #3a4245;color:#dfe6e8}
+.cols{display:grid;grid-template-columns:1fr 290px;gap:14px;flex:1;min-height:0}
+.panel{background:var(--a-card);border:1px solid var(--a-line);padding:12px 14px;min-height:0;overflow:hidden}
+.panel.dk{background:#0b0c0d}
+.lab{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0b4;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vid .th{aspect-ratio:9/13;border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:8px}
+.vid .th i{font-style:normal;font:700 11px/1.15 'Poppins';color:#fff;text-align:center;text-shadow:0 1px 6px #000;background:#0009;padding:2px 6px;border-radius:3px}
+.vid .th .st{position:absolute;top:6px;left:6px;font-size:9px;font-weight:700;border-radius:99px;padding:1px 7px;background:#0b0c0d;color:#fff}
+.vid .th .st.ok{background:var(--a-cy);color:#06282b}.vid .th .st.wip{background:var(--a-gold);color:#2b1d00}
+.vid h4{margin:6px 0 0;font-size:11.5px;font-weight:600}.vid small{color:var(--a-mut);font-size:10px}
+.g1{background:linear-gradient(160deg,#2e5057,#12262b)}.g2{background:linear-gradient(160deg,#5a4a2e,#231a0d)}.g3{background:linear-gradient(160deg,#35405e,#12172a)}.g4{background:linear-gradient(160deg,#2d2d33,#111114)}
+.bar{height:6px;border-radius:99px;background:#0b1214;overflow:hidden}.bar b{display:block;height:100%;background:var(--a-cy);border-radius:99px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #2f3b41;font-size:11.5px}
+.row:last-child{border:0}.row span{color:var(--a-mut)}
+.chip{display:inline-block;font-size:10px;border:1px solid #3a4a50;border-radius:99px;padding:2px 9px;color:#cfe3e6;background:#1b262b}
+.chip.cy{border-color:var(--a-cy);color:var(--a-cy)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--a-line);font-size:12px;color:var(--a-mut);margin:-4px 0 0}
+.tabs span{padding:0 0 8px}.tabs .on{color:#fff;border-bottom:2px solid var(--a-cy);font-weight:600}
+.drop{border:1.5px dashed #46585e;border-radius:8px;height:150px;display:grid;place-items:center;text-align:center;color:#a9bbbf;background:#0e1416}
+.drop b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tpl div{border:1px solid #3a4a50;border-radius:7px;padding:10px;background:#1b262b;font-size:11px;color:#b9c8cb}
+.tpl div b{display:block;color:#fff;font-size:12px;margin-bottom:2px}
+.tpl div.on{border-color:var(--a-cy);background:#18353a}
+.ed{display:grid;grid-template-columns:230px 1fr 290px;gap:12px;flex:1;min-height:0}
+.phone{background:#050606;border:1px solid var(--a-line);display:flex;align-items:center;justify-content:center;padding:10px}
+.scr{width:150px;aspect-ratio:9/16;border-radius:10px;background:linear-gradient(170deg,#355a62,#10252a 70%);position:relative;overflow:hidden;box-shadow:0 0 0 2px #1d2427}
+.scr .sub{position:absolute;left:8px;right:8px;bottom:60px;text-align:center;font:700 13px/1.15 'Poppins';color:#fff;text-transform:uppercase;text-shadow:0 2px 6px #000}
+.scr .sub em{font-style:normal;color:#ffe45c}
+.scr .hk{position:absolute;top:16px;left:10px;right:10px;font:700 11px/1.2 'Poppins';color:#04181a;background:var(--a-cy);padding:5px 7px;border-radius:5px}
+.tl{background:#0b0c0d;border:1px solid var(--a-line);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tl .tr{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--a-mut)}.tl .tr em{width:54px;font-style:normal}
+.tl .tk{flex:1;height:16px;background:#151b1d;border-radius:3px;position:relative}
+.tl .tk b{position:absolute;top:0;height:100%;border-radius:3px;background:#3d6e76}
+.tl .tk b.s{background:#6b5a34}.tl .tk b.m{background:#3a4268}.tl .tk b.a{background:#7a4a5c}
+.chat{display:flex;flex-direction:column;gap:8px;background:#0b0c0d;border:1px solid var(--a-line);padding:12px;min-height:0}
+.msg{font-size:11.5px;border-radius:9px;padding:8px 10px;max-width:92%}
+.msg.u{align-self:flex-end;background:#1d3a40;color:#e6f4f6}
+.msg.c{background:#1b2124;color:#d7e0e2}
+.msg small{display:block;color:var(--a-cy);font-size:10px;margin-top:3px}
+.inp{margin-top:auto;border:1px solid #2f3a3e;border-radius:8px;padding:8px 10px;color:#6d7a7e;font-size:11.5px;background:#0e1315}
+.tk-live{display:flex;align-items:center;gap:8px;background:#122427;border:1px solid #1f4a50;border-radius:99px;padding:3px 12px;color:var(--a-cy);font-weight:600;font-size:11px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan{border:1px solid #3a4a50;background:#1b262b;border-radius:8px;padding:12px}
+.plan.on{border-color:var(--a-cy)}.plan h4{margin:0;font-size:13px}.plan .n{font:700 22px 'Poppins';color:var(--a-cy);letter-spacing:-.03em}
+.plan small{color:var(--a-mut);font-size:10.5px;display:block}
+table.t{width:100%;border-collapse:collapse;font-size:11.5px}
+table.t th{text-align:left;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#9fb0b4;font-weight:600;padding:0 8px 7px 0}
+table.t td{padding:7px 8px 7px 0;border-top:1px solid #2f3b41;vertical-align:middle}
+table.t td.mut{color:var(--a-mut)}
+.sw{width:30px;height:16px;border-radius:99px;background:#2d3a3f;position:relative;display:inline-block}.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#9fb0b4}
+.sw.on{background:var(--a-cy)}.sw.on::after{left:16px;background:#06282b}
+.mk{position:absolute;left:50%;transform:translateX(-50%);top:11px;z-index:4;background:#e0b97e;color:#2b1d00;font:700 10px 'Poppins';letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px;opacity:.95}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/editor/"><span class="dot"></span>Editor de video</a>
+  <a class="back" href="/editor/">← Volver a las opciones</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Maqueta</span>
+  <h1>Así se vería el editor dentro de Influenup</h1>
+  <p>Cinco pantallas con la nueva estética de la plataforma: el cliente sube un video, lo edita hablando con Claude y ve cuántos tokens le quedan. En la última, lo que ve el equipo.</p>
+  <div class="note"><b>Son pantallas dibujadas.</b>Nada de esto funciona todavía, no hay editor detrás. Los números y los nombres son de ejemplo, y no hay precios.</div>
+</div></section>
+
+<main class="wrap" id="shots"></main>
+
+<footer><div class="wrap">Maqueta de trabajo, diciembre de 2026. Estética tomada de la versión nueva de la plataforma.</div></footer>
+
+<script>
+(function(){
+var CLIENT=[['Inicio'],['Programa'],'MI NEGOCIO',['Resultados'],['Instagram'],['YouTube'],['Contenido'],['Editor de video','new'],['Ventas'],'ACOMPAÑAMIENTO',['Influenup IA'],['Alertas'],['Recursos']];
+var TEAM=[['Inicio'],'CLIENTES',['Clientes'],['Aprobaciones'],['Informes'],'CONTENIDO',['Contenido'],['Editor de video','new'],['Redes propias'],'NEGOCIO',['Ventas'],['Dinero'],'EQUIPO',['Trabajo'],['Formación'],['Biblioteca']];
+function side(active,mode){
+  return '<aside class="a-side">'+(mode==='e'?TEAM:CLIENT).map(function(x){
+    if(typeof x==='string')return '<div class="grp">'+x+'</div>';
+    return '<div class="it'+(x[0]===active?' on':'')+'"><span class="ic"></span>'+x[0]+(x[1]?'<span class="new">Nuevo</span>':'')+'</div>';
+  }).join('')+'<div class="foot"><div class="av">A</div><div><b>Admin Preview</b><small>Admin</small></div></div></aside>';
+}
+function top(title,mode){
+  return '<div class="a-top"><div class="l"><span class="a-logo">Influenup<i>.</i></span><span class="a-ttl">'+title+'</span></div><div class="r"><div class="seg"><span'+(mode==='e'?' class="on"':'')+'>Equipo</span><span'+(mode==='c'?' class="on"':'')+'>Cliente</span></div><div class="av">A</div></div></div>';
+}
+function frame(title,mode,active,body){
+  return '<div class="app">'+top(title,mode)+side(active,mode)+'<div class="a-main">'+body+'</div><span class="mk">Maqueta · no funciona</span></div>';
+}
+var S=[];
+
+/* 1 inicio del editor */
+S.push({h:'1. Inicio del editor',c:'Entrada nueva en el menú, dentro de Mi negocio. Arriba el saldo de tokens, lo primero que ve el cliente. Abajo sus videos, con el gasto de cada uno.',
+ f:frame('Editor de video','c','Editor de video',
+ '<div class="hero-a"><div class="big">720<span style="font-size:30px;color:#5d7f84">/1000</span><small>Tokens disponibles</small></div><div class="cy"><small>Tu próximo paso</small><h3>Sube un video largo</h3><p>Claude lo convierte en reels con subtítulos. Lo ajustas conversando, sin tocar una línea de tiempo.</p><span class="btn">Subir video &nbsp;↗</span></div></div>'+
+ '<div class="cols"><div class="panel dk"><div class="lab">Tus videos <span class="chip">+ Nuevo</span></div><div class="vids">'+
+ '<div class="vid"><div class="th g1"><span class="st ok">Listo</span><i>3 errores que frenan tus ventas</i></div><h4>Reel 1</h4><small>14 tokens</small></div>'+
+ '<div class="vid"><div class="th g2"><span class="st ok">Listo</span><i>Cómo cerré 5 clientes</i></div><h4>Reel 2</h4><small>9 tokens</small></div>'+
+ '<div class="vid"><div class="th g3"><span class="st wip">Editando</span><i>Tu oferta en 30 segundos</i></div><h4>Reel 3</h4><small>6 tokens hasta ahora</small></div>'+
+ '<div class="vid"><div class="th g4"><span class="st">Borrador</span><i>Sin título</i></div><h4>Entrevista larga</h4><small>Sin editar</small></div>'+
+ '</div></div><div style="display:flex;flex-direction:column;gap:12px"><div class="panel"><div class="lab">Tus tokens</div><div class="bar"><b style="width:72%"></b></div><div class="row" style="margin-top:8px"><span>Usados este mes</span>280</div><div class="row"><span>Se renuevan</span>1 de enero</div></div><div class="panel"><div class="lab">Plantillas guardadas</div><div class="row">Subtítulos grandes<span>6 usos</span></div><div class="row">Gancho animado<span>3 usos</span></div></div></div></div>')});
+
+/* 2 nuevo video */
+S.push({h:'2. Subir un video nuevo',c:'El cliente arrastra el video y elige una plantilla. Las plantillas son las que bajan el costo: ya vienen armadas y Claude solo ajusta. El costo estimado se ve antes de empezar.',
+ f:frame('Nuevo video','c','Editor de video',
+ '<div class="tabs"><span class="on">Subir</span><span>Mis plantillas</span><span>Historial</span></div>'+
+ '<div class="cols"><div style="display:flex;flex-direction:column;gap:12px"><div class="drop"><div><b>Arrastra tu video aquí</b>o elige un archivo · hasta 20 minutos</div></div>'+
+ '<div class="panel"><div class="lab">Elige una plantilla</div><div class="tpl"><div class="on"><b>Reel con gancho</b>Subtítulos grandes, gancho animado y música suave.</div><div><b>Solo subtítulos</b>Recortes limpios y subtítulos. El más económico.</div><div><b>Entrevista</b>Dos voces, fondo limpio y títulos de tema.</div></div></div></div>'+
+ '<div class="panel"><div class="lab">Resumen</div><div class="row">Plantilla<span>Reel con gancho</span></div><div class="row">Formato<span>Vertical 9:16</span></div><div class="row">Costo estimado<span style="color:var(--a-cy);font-weight:600">≈ 18 tokens</span></div><div class="row">Te quedarían<span>702 de 1000</span></div><div style="margin-top:14px"><span class="btn cy2">Empezar a editar</span></div><p style="margin-top:12px;color:var(--a-mut);font-size:10.5px">El estimado puede cambiar si pides más ajustes después. Siempre verás cuánto llevas gastado.</p></div></div>')});
+
+/* 3 editando */
+S.push({h:'3. Editando con Claude',c:'El cliente ve el video, la línea de tiempo y un chat. Pide cambios con sus palabras y cada respuesta le dice cuántos tokens costó. Arriba, el gasto de este video y el saldo en vivo.',
+ f:frame('Reel 3 · Tu oferta en 30 segundos','c','Editor de video',
+ '<div style="display:flex;justify-content:space-between;align-items:center"><span class="chip">‹ Mis videos</span><div style="display:flex;gap:8px;align-items:center"><span class="tk-live">Este video: 14 tokens</span><span class="tk-live">Saldo: 706</span><span class="btn cy2">Exportar</span></div></div>'+
+ '<div class="ed"><div class="phone"><div class="scr"><div class="hk">Tu oferta, en 30 segundos</div><div class="sub">lo que <em>nadie</em> te dice</div></div></div>'+
+ '<div style="display:flex;flex-direction:column;gap:10px;min-height:0"><div class="tl"><div class="lab" style="margin:0">Línea de tiempo · 0:30</div>'+
+ '<div class="tr"><em>Video</em><div class="tk"><b style="left:0;width:34%"></b><b style="left:36%;width:28%"></b><b style="left:66%;width:34%"></b></div></div>'+
+ '<div class="tr"><em>Subtítulos</em><div class="tk"><b class="s" style="left:0;width:100%"></b></div></div>'+
+ '<div class="tr"><em>Música</em><div class="tk"><b class="m" style="left:0;width:100%"></b></div></div>'+
+ '<div class="tr"><em>Gancho</em><div class="tk"><b class="a" style="left:0;width:14%"></b></div></div></div>'+
+ '<div class="panel dk" style="flex:1"><div class="lab">Qué puedes pedirle</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Subtítulos grandes</span><span class="chip">Música tranquila de fondo</span><span class="chip">Animar el gancho</span><span class="chip">Cortar los silencios</span><span class="chip">Agregar imágenes de apoyo</span></div></div></div>'+
+ '<div class="chat"><div class="lab" style="margin:0">Claude</div><div class="msg u">Pon los subtítulos más grandes y resalta la palabra clave en amarillo.</div><div class="msg c">Listo, subtítulos más grandes y la palabra clave resaltada.<small>Costó 2 tokens · te quedan 706</small></div><div class="msg u">Ahora anima el gancho del inicio.</div><div class="msg c">Agregué el gancho animado en los primeros 4 segundos.<small>Costó 5 tokens · te quedan 701</small></div><div class="inp">Escríbele a Claude qué quieres cambiar…</div></div></div>')});
+
+/* 4 tokens y plan */
+S.push({h:'4. Tokens y plan',c:'El saldo baja de 1000 hacia 0 a medida que se edita. Todo transparente: cada video muestra lo que gastó. Si se queda corto, consulta para ampliar el plan. Los números son de ejemplo.',
+ f:frame('Mis tokens','c','Editor de video',
+ '<div class="tabs"><span>Subir</span><span>Mis plantillas</span><span class="on">Tokens y plan</span></div>'+
+ '<div class="hero-a" style="height:128px"><div class="big" style="font-size:58px;padding-top:20px">706<span style="font-size:26px;color:#5d7f84">/1000</span><small>Tokens disponibles hasta el 1 de enero</small></div><div class="cy" style="width:56%;padding-top:20px"><small>Tu plan</small><h3>Plan Inicial</h3><p style="max-width:230px">Hasta 1000 tokens por mes.</p><span class="btn" style="position:absolute;right:20px;bottom:16px">Consultar por ampliar ↗</span></div></div>'+
+ '<div class="cols"><div class="panel"><div class="lab">En qué se gastaron <span>Este mes</span></div><table class="t"><tr><th>Video</th><th>Plantilla</th><th>Ajustes</th><th>Tokens</th></tr>'+
+ '<tr><td>Reel 1</td><td class="mut">Reel con gancho</td><td class="mut">3</td><td>14</td></tr><tr><td>Reel 2</td><td class="mut">Solo subtítulos</td><td class="mut">1</td><td>9</td></tr><tr><td>Reel 3</td><td class="mut">Reel con gancho</td><td class="mut">2</td><td>14</td></tr><tr><td>Otros 17 videos</td><td class="mut">Varias</td><td class="mut">—</td><td>243</td></tr></table></div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px"><div class="panel"><div class="lab">Avisos</div><div class="row">Avisarme al llegar al 20%<span class="sw on"></span></div><div class="row">Pausar al llegar a 0<span class="sw on"></span></div></div><div class="panel"><div class="lab">Planes disponibles</div><div class="plans" style="grid-template-columns:1fr 1fr 1fr;gap:6px"><div class="plan on" style="padding:8px"><h4>Inicial</h4><div class="n" style="font-size:16px">1000</div></div><div class="plan" style="padding:8px"><h4>Crece</h4><div class="n" style="font-size:16px">3000</div></div><div class="plan" style="padding:8px"><h4>Pro</h4><div class="n" style="font-size:16px">8000</div></div></div></div></div></div>')});
+
+/* 5 vista del equipo */
+S.push({h:'5. Lo que ve el equipo',c:'En el panel del equipo, una pantalla para saber cuánto gastó cada cliente, quién está por quedarse sin tokens y quién pidió ampliar. Clientes y cifras de ejemplo.',
+ f:frame('Editor de video · Consumo','e','Editor de video',
+ '<div class="tabs"><span class="on">Consumo por cliente</span><span>Planes</span><span>Plantillas</span></div>'+
+ '<div class="panel" style="flex:1"><div class="lab">Clientes con el editor activo <span class="chip">Este mes</span></div><table class="t"><tr><th>Cliente</th><th>Plan</th><th style="width:230px">Uso</th><th>Tokens</th><th>Estado</th></tr>'+
+ '<tr><td>Cliente de ejemplo A</td><td class="mut">Inicial</td><td><div class="bar"><b style="width:28%"></b></div></td><td>280 / 1000</td><td><span class="chip cy">Al día</span></td></tr>'+
+ '<tr><td>Cliente de ejemplo B</td><td class="mut">Crece</td><td><div class="bar"><b style="width:61%"></b></div></td><td>1830 / 3000</td><td><span class="chip cy">Al día</span></td></tr>'+
+ '<tr><td>Cliente de ejemplo C</td><td class="mut">Inicial</td><td><div class="bar"><b style="width:88%;background:var(--a-gold)"></b></div></td><td>880 / 1000</td><td><span class="chip" style="border-color:var(--a-gold);color:var(--a-gold)">Por agotarse</span></td></tr>'+
+ '<tr><td>Cliente de ejemplo D</td><td class="mut">Inicial</td><td><div class="bar"><b style="width:100%;background:#d96a6a"></b></div></td><td>1000 / 1000</td><td><span class="chip" style="border-color:#d96a6a;color:#f0a0a0">Pausado · pidió ampliar</span></td></tr>'+
+ '<tr><td>Cliente de ejemplo E</td><td class="mut">Pro</td><td><div class="bar"><b style="width:19%"></b></div></td><td>1520 / 8000</td><td><span class="chip cy">Al día</span></td></tr>'+
+ '</table></div>')});
+
+var root=document.getElementById('shots');
+S.forEach(function(s){
+  var sec=document.createElement('section');sec.className='shot';
+  sec.innerHTML='<h2>'+s.h+'</h2><p class="cap">'+s.c+'</p><div class="scal"><div class="stage">'+s.f+'</div></div>';
+  root.appendChild(sec);
+});
+function fit(){
+  document.querySelectorAll('.scal').forEach(function(w){
+    var st=w.firstChild,k=Math.max(w.clientWidth/1100,.62);
+    st.style.transform='scale('+k+')';st.style.width='1100px';
+    var inner=st.firstChild;
+    w.style.height=(640*k+2)+'px';
+    st.style.height='640px';
+  });
+}
+fit();window.addEventListener('resize',fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
