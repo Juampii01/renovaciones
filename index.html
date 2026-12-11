@@ -188,5 +188,36 @@ a{color:var(--blue)}
 
 <style>footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}</style>
 <footer><div class="wrap">Preparado por Juan Pablo Acosta · Nova Softwares · diciembre de 2026</div></footer>
+
+<style>
+img[data-zoom]{cursor:zoom-in}
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:auto}
+.lb::backdrop{background:rgba(0,0,0,.88)}
+.lb .lbin{min-height:100%;display:flex;align-items:center;justify-content:center;padding:56px 16px 24px}
+.lb img{max-width:min(96vw,1568px);max-height:none;width:auto;height:auto;border-radius:10px;background:#000}
+.lb .x{position:fixed;top:12px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font:600 20px var(--display);cursor:pointer}
+.lb .t{position:fixed;top:18px;left:18px;z-index:2;color:#fff;font:500 14px var(--body);max-width:70vw}
+</style>
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <button class="x" type="button" aria-label="Cerrar" id="lbx">×</button>
+  <div class="t" id="lbt"></div>
+  <div class="lbin" id="lbin"><img id="lbimg" alt=""></div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),im=document.getElementById('lbimg'),t=document.getElementById('lbt');
+  if(!d||!d.showModal)return;
+  document.querySelectorAll('img[src^="capturas/"]').forEach(function(i){
+    i.setAttribute('data-zoom','1');i.setAttribute('tabindex','0');i.setAttribute('role','button');
+    i.setAttribute('aria-label','Ampliar: '+(i.alt||'imagen'));
+    function open(){im.src=i.currentSrc||i.src;im.alt=i.alt;t.textContent=i.alt;d.showModal();d.scrollTop=0}
+    i.addEventListener('click',open);
+    i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  });
+  function close(){d.close()}
+  document.getElementById('lbx').addEventListener('click',close);
+  d.addEventListener('click',function(e){if(e.target!==im)close()});
+})();
+</script>
 </body>
 </html>
