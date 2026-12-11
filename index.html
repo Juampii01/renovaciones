@@ -1,405 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Influenup · Renovación 2026</title>
-<meta name="description" content="Lo que hizo Influenup en sus primeros meses en producción y los planes de mantenimiento desde diciembre de 2026.">
+<title>Influenup, nueva versión</title>
+<meta name="claude:search" content="Informe de una página que presenta cómo sería la nueva versión de la plataforma Influenup: estética más simple, barra lateral reducida, plan de acción como un documento, sin Playbook y un conector para usar la plataforma desde el Claude de cada cliente. Incluye bocetos de pantallas y un calendario hasta la masterclass del 17 de diciembre. Estilo claro y sobrio, con el azul y el verde menta de la marca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Idea: informe claro y sobrio, una columna ancha, bocetos de pantalla como piezas centrales. */
+:root{--bg:#f7f8f8;--surface:#ffffff;--ink:#0d1214;--muted:#5b676b;--line:#e2e7e8;--blue:#0098d4;--mint:#8cfbdf;--mint-ink:#0a5c4a;--warn:#8a5a00;--warn-bg:#fff4d6;--display:'Poppins',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f10;--surface:#12181a;--ink:#eef3f4;--muted:#9aa8ab;--line:#222c2f;--blue:#38bdf0;--mint:#8cfbdf;--mint-ink:#8cfbdf;--warn:#ffd37a;--warn-bg:#2b2310}}
+:root[data-theme="dark"]{--bg:#0b0f10;--surface:#12181a;--ink:#eef3f4;--muted:#9aa8ab;--line:#222c2f;--blue:#38bdf0;--mint:#8cfbdf;--mint-ink:#8cfbdf;--warn:#ffd37a;--warn-bg:#2b2310;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="bg-glow" aria-hidden="true"></div>
 
-<nav class="nav" aria-label="Secciones">
-  <div class="nav-inner">
-    <a class="brand" href="#inicio"><span class="brand-dot"></span>Influenup</a>
-    <div class="nav-links">
-      <a href="#contrato">Contrato</a>
-      <a href="#uso">Uso</a>
-      <a href="#recorrido">Plataforma</a>
-      <a href="#semana">Esta semana</a>
-      <a href="#cambios">Entregas</a>
-      <a href="#planes" class="nav-cta">Planes</a>
-    </div>
-  </div>
-</nav>
-
-<main>
-
-<!-- HERO -->
-<header class="hero" id="inicio">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow reveal">Informe y propuesta · noviembre de 2026</span>
-      <h1 class="reveal">La plataforma que sostiene tu programa, <span class="grad">y cómo seguimos desde diciembre</span></h1>
-      <p class="lead reveal">El proyecto de desarrollo cierra el 30 de noviembre, como acordamos. Antes de proponerte cómo seguir, aquí tienes lo que Influenup hizo por tu equipo y tus clientes desde el lanzamiento.</p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#planes">Ver los planes</a>
-        <a class="btn btn-ghost" href="#uso">Ver los números</a>
-      </div>
-    </div>
-
-    <div class="hero-visual reveal" aria-hidden="true">
-      <div class="mock mock-hero">
-        <div class="mock-bar"><i></i><i></i><i></i><span>influenup.app/panel/cliente</span></div>
-        <div class="mock-body mock-body-img"><img src="capturas/hero-ficha.webp" alt="Ficha real de un cliente en el panel de Influenup" width="1140" height="504"></div>
-      </div>
-      <div class="float f1"><span class="pill-dot good"></span>30 clientes con Instagram conectado</div>
-      <div class="float f2"><span class="pill-dot"></span>Influenup IA respondió 401 preguntas</div>
-      <div class="float f3"><span class="pill-dot warn"></span>Alerta: cliente sin actividad 14 días</div>
-    </div>
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:600 18px var(--display);display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 35%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;overflow-x:auto}
+.top nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav a:nth-child(n+4){display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="dot"></span>Influenup</a>
+    <nav aria-label="Secciones">
+      <a href="#cambios">Qué cambia</a>
+      <a href="#pantallas">Pantallas</a>
+      <a href="#claude">Con tu Claude</a>
+      <a href="#fechas">Fechas</a>
+    </nav>
   </div>
 </header>
 
-<!-- CONSTRUIDO -->
-<section class="section" id="construido">
-  <div class="container">
-    <span class="eyebrow reveal">Lo que se construyó</span>
-    <h2 class="reveal">Una plataforma completa, en producción desde septiembre</h2>
-    <div class="build-grid">
-      <div class="build reveal"><strong class="num" data-count="114">114</strong><span>pantallas entre el panel del equipo y el portal del cliente</span></div>
-      <div class="build reveal"><strong class="num" data-count="279">279</strong><span>entregas publicadas en producción</span></div>
-      <div class="build reveal"><strong class="num" data-count="10">10</strong><span>automatizaciones que corren solas, día y noche</span></div>
-      <div class="build reveal"><strong class="num" data-count="7">7</strong><span>servicios conectados: Instagram, YouTube, GoHighLevel, Slack, Claude, Apify y AssemblyAI</span></div>
+<style>
+.hero{padding:64px 0 40px}
+.eyebrow{font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:14px 0 18px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{max-width:60ch;color:var(--muted);font-size:18px}
+.note{margin-top:28px;display:inline-flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;max-width:62ch}
+.note b{font-weight:600}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <span class="eyebrow">Informe · diciembre de 2026</span>
+    <h1>La nueva versión de <em>Influenup</em></h1>
+    <p class="lead">Lo que acordamos en la llamada del 10 de diciembre, cómo se vería y qué vais a notar desde el primer día. La plataforma actual sigue funcionando igual hasta el cambio.</p>
+    <div class="note"><b>Bocetos.</b><span>Las pantallas de este informe son representaciones de la nueva versión, no capturas de la plataforma. Lo marcado como «ya en producción» sí está publicado.</span></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(26px,4vw,36px);margin:10px 0 12px}
+.sec .sub{color:var(--muted);max-width:62ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:18px}
+.card p{color:var(--muted);font-size:15px}
+.tag{align-self:flex-start;font:600 12px var(--display);padding:3px 10px;border-radius:99px}
+.tag.new{background:var(--mint);color:#06372c}
+.tag.live{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+</style>
+<section class="sec" id="cambios">
+  <div class="wrap">
+    <span class="eyebrow">Qué cambia</span>
+    <h2>Seis cambios, todos salidos de vuestra llamada</h2>
+    <p class="sub">Dos ya están publicados en la plataforma actual. El resto llega con la nueva versión.</p>
+    <div class="grid">
+      <article class="card"><span class="tag new">Nueva versión</span><h3>Una estética más simple</h3><p>Fondo claro, tarjetas planas y el azul de la marca solo en los detalles. Con modo claro y oscuro. La estructura y los lugares de cada cosa no cambian.</p></article>
+      <article class="card"><span class="tag new">Nueva versión</span><h3>Barra lateral mucho menos cargada</h3><p>Solo lo que el equipo usa cada día a la vista. El resto queda un clic más adentro, y vuelve a aparecer con el tiempo si se necesita.</p></article>
+      <article class="card"><span class="tag new">Nueva versión</span><h3>Plan de acción como vuestro Google Doc</h3><p>Se ve y se edita como el documento que ya usáis, con pestañas por sesión. El cliente lo lee y marca su avance, y solo el equipo lo modifica.</p></article>
+      <article class="card"><span class="tag live">Ya en producción</span><h3>Sin Playbook</h3><p>La pestaña Playbook ya no aparece. El plan de acción queda como único documento de trabajo con cada cliente.</p></article>
+      <article class="card"><span class="tag live">Ya en producción</span><h3>Influenup IA más enfocada</h3><p>Se quitan los prompts 1, 6 y 7. El «Empleado de ventas» ya se llama así, el plan de negocio usa 3 sesiones por pilar y los guiones de contenido suenan más a conversación.</p></article>
+      <article class="card"><span class="tag new">Nueva versión</span><h3>Conexión con el Claude de cada cliente</h3><p>Un conector para que cada cliente use su propio Claude con los datos de su plataforma: su plan, su plan de negocio, sus documentos. Se explica más abajo.</p></article>
     </div>
   </div>
 </section>
 
-<!-- CONTRATO -->
-<section class="section" id="contrato">
-  <div class="container">
-    <span class="eyebrow reveal">Contrato y entrega</span>
-    <h2 class="reveal">Lo que firmamos y lo que tienes hoy</h2>
-    <p class="sub reveal">El contrato de agosto cubría 10 módulos, 2 integraciones y 3 meses de acompañamiento por 5.000 USD. Lo que pidieron tú y tu equipo después también se construyó, sin presupuestarlo aparte.</p>
-    <div class="vs">
-      <div class="vs-col reveal">
-        <h3>Lo que decía el contrato</h3>
-        <p class="vs-note">Anexo I · 10 módulos</p>
-        <ul>
-          <li>Criterio operativo cargado</li>
-          <li>CSM virtual</li>
-          <li>Copy para email marketing</li>
-          <li>Copy para anuncios</li>
-          <li>Generador de landing pages</li>
-          <li>Priorización de leads desde Instagram</li>
-          <li>Panel de resultados</li>
-          <li>Sistema de alertas</li>
-          <li>Análisis de llamadas de venta</li>
-          <li>Análisis de conversaciones</li>
-        </ul>
-        <p class="vs-note">Integraciones: Instagram y Slack</p>
-      </div>
-      <div class="vs-col vs-plus reveal">
-        <h3>Lo que se sumó, sin coste extra</h3>
-        <p class="vs-note">Fuera del Anexo I · todo en producción</p>
-        <ul>
-          <li>Pagos, cuotas, facturas y resumen del negocio</li>
-          <li>Revisión de documentos con IA</li>
-          <li>Plan de negocio</li>
-          <li>Formación por rol con puntos, plazos y feedback de la IA</li>
-          <li>KPIs del año, del mes y de Ads, también en el portal</li>
-          <li>Seguimiento automático de sesiones</li>
-          <li>Informe mensual por cliente y encuestas</li>
-          <li>Contenido: calendario por cuenta con Instagram conectado</li>
-          <li>Leads, embudo de adquisición y carga diaria de setters</li>
-          <li>YouTube del cliente y competidores</li>
-          <li>10 automatizaciones con avisos en Slack</li>
-          <li>Novedades del equipo, aprobadas antes de salir</li>
-          <li>Onboarding automático con contrato y firma en GoHighLevel</li>
-        </ul>
-        <p class="vs-note">Integraciones nuevas: GoHighLevel, YouTube, Apify, AssemblyAI y emails</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ACTIVAR -->
-<section class="section" id="activar">
-  <div class="container">
-    <span class="eyebrow reveal">Desde diciembre</span>
-    <h2 class="reveal">Que se use todo lo que ya está construido</h2>
-    <p class="sub reveal">Cada herramienta sin usar es tiempo de desarrollo y coste de plataforma que todavía no rinde. El objetivo desde diciembre: explicarle al equipo cómo funciona cada una, ayudar a implementarla y automatizar lo que hoy se hace a mano.</p>
-
-    <h3 class="act-title reveal">Lo que ya se usa todos los días</h3>
-    <div class="act-chips reveal">
-      <span><b>773</b> mensajes a Influenup IA de 16 clientes</span>
-      <span><b>415</b> conversaciones de Instagram analizadas</span>
-      <span><b>193</b> leads cargados por los setters</span>
-      <span><b>145</b> avisos en Slack, <b>79</b> alertas y <b>65</b> informes automáticos</span>
-      <span><b>43</b> cuotas y <b>32</b> gastos en Finanzas</span>
-      <span><b>69</b> tandas de guiones y <b>26</b> de copies</span>
-      <span><b>55</b> llamadas de venta analizadas</span>
-    </div>
-    <p class="act-note reveal">Últimos 30 días.</p>
-
-    <h3 class="act-title reveal">Lo que ya está construido y falta empezar a usar</h3>
-    <div class="acts">
-      <div class="act reveal"><span class="freq">Onboarding</span><h4>Contrato y alta automáticos</h4><p><b>Hoy:</b> ningún cliente real entró todavía por aquí.</p><p><b>Desde diciembre:</b> cada venta nueva se carga una vez y el contrato, la firma, las cuotas y la invitación salen solos.</p></div>
-      <div class="act reveal"><span class="freq">Equipo</span><h4>Mentor del equipo</h4><p><b>Hoy:</b> sin consultas este mes.</p><p><b>Desde diciembre:</b> el equipo le pregunta por cada cliente antes de preguntarte a ti, con tu criterio cargado.</p></div>
-      <div class="act reveal"><span class="freq">Equipo</span><h4>Formación con puntos</h4><p><b>Hoy:</b> los planes de Setter y SDR ya están cargados.</p><p><b>Desde diciembre:</b> cada persona marca su avance y recibe feedback de la IA sobre sus conversaciones.</p></div>
-      <div class="act reveal"><span class="freq">Contenido</span><h4>Calendario de contenido</h4><p><b>Hoy:</b> listo, con las dos cuentas sin conectar.</p><p><b>Desde diciembre:</b> conectar Instagram y planificar ahí cada pieza, con lo publicado y sus números al lado.</p></div>
-      <div class="act reveal"><span class="freq">Equipo</span><h4>Tareas y agenda</h4><p><b>Hoy:</b> 9 tareas en el mes y la agenda sin usar.</p><p><b>Desde diciembre:</b> los pedidos internos y las llamadas del equipo pasan por la plataforma, con aviso en Slack.</p></div>
-      <div class="act reveal"><span class="freq">Ventas</span><h4>Embudo de adquisición</h4><p><b>Hoy:</b> sin métricas cargadas este mes.</p><p><b>Desde diciembre:</b> los números de cada canal una vez al mes, para ver revenue, CAC y ROAS de Influenup.</p></div>
-      <div class="act reveal"><span class="freq">Clientes</span><h4>Plan de acción por cliente</h4><p><b>Hoy:</b> sin planes nuevos este mes.</p><p><b>Desde diciembre:</b> cada cliente con su plan por sesiones, que él ve en su portal y el equipo sigue desde la ficha.</p></div>
-    </div>
-    <h3 class="act-title reveal">Lo que hoy se hace a mano y se puede automatizar</h3>
-    <div class="acts">
-      <div class="act act-new reveal"><span class="freq">Nuevo · automatizar</span><h4>Notas de venta automáticas</h4><p><b>Hoy:</b> escribes a mano las notas de cada cliente nuevo en #new-clients (nicho, pagos, punto A, punto B, impedimentos).</p><p><b>Desde diciembre:</b> la IA las arma con la grabación de la llamada de venta, las publica en #new-clients y las deja en la ficha del cliente.</p></div>
-      <div class="act act-new reveal"><span class="freq">Clientes</span><h4>Dudas para las sesiones grupales</h4><p><b>Hoy:</b> los clientes dejan sus preguntas en hilos de Slack y el equipo las junta a mano antes de cada sesión.</p><p><b>Desde diciembre:</b> cada cliente carga su duda en el portal, con la conversación o el anuncio adjunto, y el equipo llega a la sesión con la lista ordenada y el contexto de cada uno.</p></div>
-      <div class="act act-new reveal"><span class="freq">Clientes</span><h4>Conversaciones para revisar</h4><p><b>Hoy:</b> los clientes avisan en Slack que tienen conversaciones para revisar y las muestran en la llamada.</p><p><b>Desde diciembre:</b> las marcan desde su portal y llegan a una cola del equipo con el análisis de la IA hecho.</p></div>
-      <div class="act act-new reveal"><span class="freq">Equipo</span><h4>Aviso de onboarding completo</h4><p><b>Hoy:</b> Tomás avisa a mano en #new-clients cuando un cliente termina su formulario.</p><p><b>Desde diciembre:</b> el aviso sale solo, con el resumen del formulario y el enlace a la ficha.</p></div>
-      <div class="act act-new reveal"><span class="freq">Finanzas</span><h4>Aviso de impago a la gestoría</h4><p><b>Hoy:</b> se hace con Zapier y Trello, fuera de la plataforma.</p><p><b>Desde diciembre:</b> cuando una cuota vence sin pagar, el aviso llega a Laura y a la gestoría desde la plataforma.</p></div>
-      <div class="act act-new reveal"><span class="freq">Clientes</span><h4>Invitación a Skool</h4><p><b>Hoy:</b> se invita a mano a cada cliente nuevo.</p><p><b>Desde diciembre:</b> con un clic desde el onboarding, en cuanto se conecte Skool.</p></div>
-      <div class="act act-new reveal"><span class="freq">Comunidad</span><h4>Recordatorios de las sesiones</h4><p><b>Hoy:</b> salen por Zapier, que se paga aparte.</p><p><b>Desde diciembre:</b> salen desde la plataforma, con el enlace de la sesión y las dudas ya cargadas.</p></div>
-      <div class="act act-new reveal"><span class="freq">Finanzas</span><h4>Comisiones del equipo</h4><p><b>Hoy:</b> cada setter y el CSM llevan su planilla de comisiones en Excel y se la mandan a Laura para aprobar.</p><p><b>Desde diciembre:</b> se calculan solas con las ventas y agendas cargadas, y Laura solo aprueba.</p></div>
-      <div class="act act-new reveal"><span class="freq">Clientes</span><h4>Grabaciones de las sesiones</h4><p><b>Hoy:</b> las transcripciones de Fathom se copian y se pegan a mano para el Plan de negocio y el feedback.</p><p><b>Desde diciembre:</b> cada grabación entra sola en la ficha del cliente y alimenta el Plan de negocio y los análisis.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- USO -->
-<section class="section" id="uso">
-  <div class="container">
-    <span class="eyebrow reveal">El último mes · 7 de octubre a 5 de noviembre</span>
-    <h2 class="reveal">Lo que la plataforma hizo en 30 días</h2>
-    <div class="stats">
-      <div class="stat reveal"><strong class="num" data-count="36">36</strong><span>clientes usaron la plataforma</span></div>
-      <div class="stat reveal"><strong class="num" data-count="46">46</strong><span>llamadas analizadas, 1.474 minutos</span></div>
-      <div class="stat reveal"><strong class="num" data-count="740">740</strong><span>conversaciones de Instagram analizadas o resumidas con IA</span></div>
-      <div class="stat reveal"><strong class="num" data-count="401">401</strong><span>preguntas de clientes respondidas por Influenup IA</span></div>
-      <div class="stat reveal"><strong class="num" data-count="124">124</strong><span>guiones, copies y transcripciones generados</span></div>
-      <div class="stat reveal"><strong class="num" data-count="216">216</strong><span>alertas, avisos de Slack y encuestas automáticas</span></div>
-      <div class="stat reveal"><strong class="num" data-count="64">64</strong><span>hitos de implementación marcados solos</span></div>
-      <div class="stat reveal"><strong class="num" data-count="77">77</strong><span>cambios y mejoras publicados</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- RECORRIDO -->
-<section class="section" id="recorrido">
-  <div class="container">
-    <span class="eyebrow reveal">Recorrido</span>
-    <h2 class="reveal">Todo lo que tu equipo y tus clientes tienen en un solo sitio</h2>
-    <div class="tour reveal">
-      <div class="tour-tabs" role="tablist" aria-label="Módulos de la plataforma"></div>
-      <div class="tour-stage">
-        <div class="tour-text">
-          <h3 id="tour-title"></h3>
-          <p id="tour-desc"></p>
-          <ul id="tour-points"></ul>
-        </div>
-        <div class="tour-screen">
-          <div class="mock">
-            <div class="mock-bar"><i></i><i></i><i></i><span id="tour-url"></span></div>
-            <div class="mock-screen" id="tour-screen"></div>
+<style>
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.frame .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:600 13px var(--display)}
+.frame .bar span:last-child{font:500 12px var(--body);color:var(--muted)}
+.side{display:flex;gap:0;min-height:300px}
+.rail{width:46%;padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+.rail .it{font-size:13px;padding:5px 8px;border-radius:7px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .hd{font:600 11px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px;padding:0 8px}
+.rail .on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600}
+.pane{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sk{height:10px;border-radius:5px;background:var(--line)}
+.sk.w1{width:70%}.sk.w2{width:90%}.sk.w3{width:55%}
+.sk.big{height:28px;width:45%;background:color-mix(in srgb,var(--blue) 18%,var(--line))}
+.cap{padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+<section class="sec" id="pantallas">
+  <div class="wrap">
+    <span class="eyebrow">Pantallas</span>
+    <h2>La barra lateral, de once secciones a seis</h2>
+    <p class="sub">Boceto de cómo cambia la navegación del panel del negocio. Los nombres son orientativos y los ajustamos con Tomás.</p>
+    <div class="mocks">
+      <figure class="frame" style="margin:0">
+        <div class="bar"><span>Hoy</span><span>muchas entradas</span></div>
+        <div class="side">
+          <div class="rail">
+            <span class="it on">Inicio</span><span class="it">Clientes</span><span class="it">Plan de acción</span><span class="it">Playbook</span>
+            <span class="it">Documentos</span><span class="it">Pagos</span><span class="it">Tareas</span><span class="it">Agenda</span>
+            <span class="it">Leads</span><span class="it">Embudo</span><span class="it">Instagram</span><span class="it">YouTube</span>
+            <span class="it">Competidores</span><span class="it">Formación</span><span class="it">Mentor</span>
           </div>
-          <p class="caption" id="tour-caption">Pantalla de referencia con datos de ejemplo.</p>
+          <div class="pane"><div class="sk big"></div><div class="sk w2"></div><div class="sk w1"></div><div class="sk w2"></div><div class="sk w3"></div></div>
         </div>
+        <figcaption class="cap">Todo está al mismo nivel, y casi nadie usa la mitad cada día.</figcaption>
+      </figure>
+      <figure class="frame" style="margin:0">
+        <div class="bar"><span>Nueva versión</span><span>solo lo diario</span></div>
+        <div class="side">
+          <div class="rail">
+            <span class="it on">Inicio</span><span class="it">Clientes</span><span class="it">Plan de acción</span>
+            <span class="it">Tareas</span><span class="it">Pagos</span><span class="it">Más herramientas</span>
+          </div>
+          <div class="pane"><div class="sk big"></div><div class="sk w2"></div><div class="sk w1"></div><div class="sk w2"></div><div class="sk w3"></div></div>
+        </div>
+        <figcaption class="cap">Seis entradas a la vista. Instagram, YouTube, Leads y el resto, dentro de «Más herramientas».</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.doc{display:grid;grid-template-columns:1fr;gap:0}
+.tabs{display:flex;gap:2px;padding:10px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs span{padding:8px 14px;font-size:13px;color:var(--muted);border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;white-space:nowrap}
+.tabs .on{color:var(--ink);background:var(--bg);border-color:var(--line);font-weight:600}
+.page{max-width:720px;margin:0 auto;padding:28px 22px 32px}
+.page h3{font-size:22px;margin-bottom:6px}
+.page .meta{font-size:13px;color:var(--muted);margin-bottom:18px}
+.page h4{font:600 15px var(--display);margin:18px 0 8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
+.check i{flex:0 0 18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;margin-top:3px}
+.check.done i{background:var(--blue);border-color:var(--blue)}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.check a{font-size:13px}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.who span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2>El plan de acción, como un documento</h2>
+    <p class="sub">Pestañas arriba, una por sesión, y texto que se edita como en Google Docs. Es la pantalla que más tiene que parecerse a lo que ya os funciona.</p>
+    <figure class="frame" style="margin:0">
+      <div class="bar"><span>influenup.app / plan de acción</span><span>Editor: equipo · Cliente: lectura y casillas</span></div>
+      <div class="tabs"><span class="on">Plan de acción</span><span>Sesión con Javier</span><span>Sesión con Tomás</span><span>Seguimiento</span><span>+</span></div>
+      <div class="page">
+        <h3>Plan de acción</h3>
+        <p class="meta">Ejemplo con datos ficticios · actualizado tras la sesión</p>
+        <h4>Fase 1 · Base del negocio</h4>
+        <div class="check done"><i></i><span>Definir cliente ideal y oferta</span></div>
+        <div class="check done"><i></i><span>Revisar el perfil de Instagram</span></div>
+        <div class="check"><i></i><span>Grabar los 3 primeros guiones</span> <a href="#claude">Ver vídeo</a></div>
+        <h4>Fase 2 · Contenido</h4>
+        <div class="check"><i></i><span>Publicar 3 reels a la semana</span> <a href="#claude">Ver vídeo</a></div>
+        <div class="check"><i></i><span>Preparar el anuncio de seguidores</span></div>
+        <div class="who"><span>El equipo edita en vivo durante la llamada</span><span>El cliente marca su avance</span><span>Los cambios se guardan solos</span></div>
       </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.node h3{font-size:16px;margin-bottom:6px}
+.node p{font-size:14px;color:var(--muted)}
+.node.mid{background:color-mix(in srgb,var(--mint) 22%,var(--surface));border-color:color-mix(in srgb,var(--mint) 60%,var(--line))}
+.arrow{align-self:center;font:600 22px var(--display);color:var(--blue)}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.ask small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+</style>
+<section class="sec" id="claude">
+  <div class="wrap">
+    <span class="eyebrow">Funcionalidad nueva</span>
+    <h2>La plataforma, dentro del Claude de cada cliente</h2>
+    <p class="sub">Hoy el cliente entra a Influenup para usar la IA. Con el conector, también puede trabajar desde su propio Claude, que conoce su plan, su plan de negocio y sus documentos, sin copiar y pegar nada.</p>
+    <div class="flow">
+      <div class="node"><h3>Claude del cliente</h3><p>Donde ya trabaja cada día, con su cuenta.</p></div>
+      <span class="arrow">→</span>
+      <div class="node mid"><h3>Conector de Influenup</h3><p>Solo lee los datos de ese cliente. Nunca los de otro.</p></div>
+      <span class="arrow">→</span>
+      <div class="node"><h3>Su cuenta en Influenup</h3><p>Plan de acción, plan de negocio, documentos y métricas.</p></div>
+    </div>
+    <div class="asks" aria-label="Ejemplos de preguntas">
+      <div class="ask"><small>Ejemplo de pregunta</small>«¿Qué me toca esta semana según mi plan de acción?»</div>
+      <div class="ask"><small>Ejemplo de pregunta</small>«Escríbeme tres guiones para mi pilar de contenido principal.»</div>
+      <div class="ask"><small>Ejemplo de pregunta</small>«¿Cómo van mis números de este mes frente al anterior?»</div>
+    </div>
+    <p class="sub" style="margin-top:20px">Es una propuesta que ya hablamos en la llamada. El alcance exacto, qué datos se exponen y cómo se activa a cada cliente, lo cerramos con vosotros antes de construirla.</p>
+  </div>
+</section>
+
+<style>
+.line{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.step{position:relative;padding:0 0 26px 26px}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
+.step.done::before{background:var(--blue)}
+.step b{font:600 15px var(--display)}
+.step span{display:block;font-size:13px;color:var(--blue);font-weight:600;margin-bottom:2px}
+.step p{color:var(--muted);font-size:15px;max-width:60ch}
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.keep div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.keep b{display:block;font:600 15px var(--display);margin-bottom:4px}
+</style>
+<section class="sec" id="fechas">
+  <div class="wrap">
+    <span class="eyebrow">Fechas</span>
+    <h2>Del 10 al 17 de diciembre</h2>
+    <p class="sub">El objetivo es lanzarla hacia la masterclass del 17. Las fechas intermedias dependen de que el equipo revise cada pantalla a tiempo.</p>
+    <div class="line">
+      <div class="step done"><span>10 de diciembre</span><b>Llamada y acuerdos</b><p>Quitar el Playbook, ajustar Influenup IA y llevar el plan de acción a un formato como el de vuestro documento.</p></div>
+      <div class="step done"><span>11 de diciembre</span><b>Cambios de la llamada, en producción</b><p>Sin Playbook, prompts retirados, «Empleado de ventas» y mejoras en el plan de negocio y los guiones.</p></div>
+      <div class="step"><span>Esta semana</span><b>Revisión del plan de acción y de la estética</b><p>Tomás y Javier revisan en una copia de prueba, con datos reales, antes de que llegue a producción.</p></div>
+      <div class="step"><span>17 de diciembre</span><b>Lanzamiento con la masterclass</b><p>Nueva estética, plan de acción como documento y, si llega a tiempo, el conector con el Claude de cada cliente.</p></div>
     </div>
   </div>
 </section>
 
-<!-- AUTOMATIZACIONES -->
-<section class="section" id="automatico">
-  <div class="container">
-    <span class="eyebrow reveal">Funciona solo</span>
-    <h2 class="reveal">Diez procesos que trabajan sin que nadie los toque</h2>
-    <p class="sub reveal">Cada uno depende de servicios externos que cambian sin avisar. Mantenerlos funcionando es el núcleo de los dos planes.</p>
-    <div class="crons">
-      <div class="cron reveal"><span class="freq">cada 5 min</span><h3>Firmas de contratos</h3><p>Detecta cuando un cliente firma en GoHighLevel y arranca su onboarding.</p></div>
-      <div class="cron reveal"><span class="freq">cada 10 min</span><h3>Avisos a Slack</h3><p>Envía al canal correcto los contratos, cuotas, tareas y alertas.</p></div>
-      <div class="cron reveal"><span class="freq">cada 10 min</span><h3>Huecos de Instagram</h3><p>Recupera las conversaciones que Meta no entregó a la primera.</p></div>
-      <div class="cron reveal"><span class="freq">2 veces por hora</span><h3>Mensajes atrasados</h3><p>Baja los mensajes de las cuentas que se quedaron atrás.</p></div>
-      <div class="cron reveal"><span class="freq">cada hora</span><h3>Sincronización de Instagram</h3><p>Actualiza conversaciones y publicaciones de las 30 cuentas conectadas en cada pasada.</p></div>
-      <div class="cron reveal"><span class="freq">a diario</span><h3>Accesos de Instagram</h3><p>Renueva los accesos de cada cuenta antes de que venzan, para que ningún cliente tenga que volver a conectarse.</p></div>
-      <div class="cron reveal"><span class="freq">a diario</span><h3>Cuotas por vencer</h3><p>Avisa al equipo de finanzas antes de que venza un pago.</p></div>
-      <div class="cron reveal"><span class="freq">a diario</span><h3>Seguidores</h3><p>Guarda una foto diaria de los seguidores de cada cliente.</p></div>
-      <div class="cron reveal"><span class="freq">a diario</span><h3>KPIs automáticos</h3><p>Completa las métricas del mes con los datos de Instagram.</p></div>
-      <div class="cron reveal"><span class="freq">cada mes</span><h3>Informe de errores</h3><p>Resume los errores más repetidos de cada cliente en sus conversaciones y llamadas.</p></div>
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow">Sin sorpresas</span>
+    <h2>Lo que no cambia</h2>
+    <p class="sub">Es la misma plataforma con otra cara, no una migración.</p>
+    <div class="keep">
+      <div><b>Vuestros datos</b>Clientes, planes, documentos y conversaciones siguen donde están.</div>
+      <div><b>Cómo se trabaja</b>Cada pantalla mantiene su lugar. Se ve distinta, pero se usa igual.</div>
+      <div><b>Los accesos</b>Mismos usuarios, mismos roles y mismas reglas de acceso.</div>
+      <div><b>La versión actual</b>Sigue funcionando tal como está hasta que decidáis el cambio.</div>
     </div>
   </div>
 </section>
 
-<!-- TIEMPO -->
-<section class="section" id="tiempo">
-  <div class="container">
-    <span class="eyebrow reveal">Valor</span>
-    <h2 class="reveal">El tiempo que le ahorra a tu equipo cada mes</h2>
-    <p class="sub reveal">Calculado con supuestos conservadores sobre lo que llevaría hacer cada tarea a mano. Tomás puede ajustar los minutos y el total cambia con sus números.</p>
-    <div class="savings">
-      <div class="saving reveal" style="--v:66"><div class="saving-head"><span>Analizar conversaciones de Instagram</span><strong class="num">66 h</strong></div><div class="track"><i></i></div><small>10 minutos por análisis, 2 por conversación resumida</small></div>
-      <div class="saving reveal" style="--v:26"><div class="saving-head"><span>Copy y guiones</span><strong class="num">26 h</strong></div><div class="track"><i></i></div><small>30 minutos por tanda de copy, 20 por guion</small></div>
-      <div class="saving reveal" style="--v:26"><div class="saving-head"><span>Alertas, avisos, hitos y encuestas</span><strong class="num">26 h</strong></div><div class="track"><i></i></div><small>Entre 2 y 30 minutos según la tarea</small></div>
-      <div class="saving reveal" style="--v:24"><div class="saving-head"><span>Revisar llamadas</span><strong class="num">24 h</strong></div><div class="track"><i></i></div><small>La mitad de la duración, más 15 minutos de devolución</small></div>
-      <div class="saving reveal" style="--v:15"><div class="saving-head"><span>Transcripciones</span><strong class="num">15 h</strong></div><div class="track"><i></i></div><small>15 minutos cada una</small></div>
-      <div class="saving reveal" style="--v:10"><div class="saving-head"><span>Responder dudas de clientes</span><strong class="num">10 h</strong></div><div class="track"><i></i></div><small>El 30% de las preguntas a Influenup IA habría ido a un CSM, 5 minutos cada una</small></div>
-    </div>
-    <div class="total-band reveal">
-      <strong class="num"><span data-count="167">167</span> h</strong>
-      <p>al mes, el trabajo de una persona a jornada completa. Sin contar lo que vale detectar a tiempo a un cliente en riesgo o atender a más clientes sin ampliar el equipo.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ESTA SEMANA -->
-<section class="section" id="semana">
-  <div class="container">
-    <span class="eyebrow reveal">Del 6 al 13 de noviembre</span>
-    <h2 class="reveal"><span data-count="20">20</span> entregas más en una semana</h2>
-    <p class="sub reveal">Todo lo que pidieron Javier, Tomás y Laura estos días ya está en producción y el equipo lo recibió explicado en Slack.</p>
-    <div class="crons entregas">
-      <div class="cron reveal"><span class="freq">Tomás</span><h3>KPIs como la planilla del equipo</h3><p>KPIs del año, del mes (con variación, evolución y embudo) y de Ads por semana. Los clientes los ven en su portal y completan ellos sus anuncios.</p></div>
-      <div class="cron reveal"><span class="freq">Laura</span><h3>Contenido</h3><p>Sector nuevo con un calendario mensual y semanal por cuenta de Influenup, y cada cuenta conectada a su Instagram para ver lo publicado y sus números.</p></div>
-      <div class="cron reveal"><span class="freq">Tomás y Javier</span><h3>Seguimiento automático</h3><p>Con la fecha de la última sesión, la próxima se calcula sola a los 30 días y avisa si antes toca la pre-renovación. Filtros para ver a quién ya le toca.</p></div>
-      <div class="cron reveal"><span class="freq">Tomás</span><h3>Bajas sin acceso</h3><p>El estado del cliente se cambia desde la lista y al pasar a Baja se le quita el acceso a la plataforma, venga de donde venga el cambio.</p></div>
-      <div class="cron reveal"><span class="freq">Tomás</span><h3>Revisión de documentos más rápida</h3><p>La IA resume su revisión en una sugerencia, una nota y tres líneas. El detalle queda a un clic.</p></div>
-      <div class="cron reveal"><span class="freq">Javier</span><h3>Formación con puntos y plazos</h3><p>Planes de Setter y SDR cargados desde tus planillas, con puntos, fecha límite, pasos vencidos y feedback de la IA al SDR con el criterio de tus triajes.</p></div>
-      <div class="cron reveal"><span class="freq">Laura</span><h3>Cuotas a medida</h3><p>Cómo debe pagar cada cuota y la siguiente cuota a 1 o 3 meses, sin cálculos a mano.</p></div>
-      <div class="cron reveal"><span class="freq">Tomás</span><h3>Lista de clientes a tu manera</h3><p>A qué se dedica cada cliente, días en el programa, última sesión y columnas que se reordenan para todo el equipo.</p></div>
-      <div class="cron reveal"><span class="freq">Equipo</span><h3>Novedades en Slack</h3><p>Cada cambio publicado llega al equipo explicado en su canal, aprobado antes de salir.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CAMBIOS -->
-<section class="section" id="cambios">
-  <div class="container">
-    <span class="eyebrow reveal">Entregas del último mes</span>
-    <h2 class="reveal"><span data-count="77">77</span> cambios en 30 días</h2>
-    <p class="sub reveal">Casi todo lo publicado este mes salió de pedidos de Laura, Tomás y tuyos.</p>
-    <div class="areas"></div>
-  </div>
-</section>
-
-<!-- DICIEMBRE -->
-<section class="section" id="diciembre">
-  <div class="container">
-    <span class="eyebrow reveal">Qué cambia</span>
-    <h2 class="reveal">De proyecto a servicio, el 1 de diciembre</h2>
-    <div class="timeline">
-      <div class="tl reveal"><span class="tl-date">Agosto a 30/11</span><h3>Proyecto de desarrollo</h3><p>Cerrado y entregado. Lo que se sumó después del lanzamiento (facturación, GoHighLevel, revisión de documentos con IA, Formación, KPIs, Plan de negocio, Contenido y Seguimiento) entró sin coste extra.</p></div>
-      <div class="tl tl-next reveal"><span class="tl-date">Desde el 01/12</span><h3>Servicio mensual</h3><p>La plataforma depende de Meta, Google, GoHighLevel y Apify, que cambian sin avisar. El servicio mensual la mantiene funcionando, segura y al día. Lo nuevo entra en el plan Crecimiento.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SIN RENOVAR -->
-<section class="section" id="sin-renovar">
-  <div class="container">
-    <span class="eyebrow reveal">Bueno saberlo</span>
-    <h2 class="reveal">Lo que hay detrás de la plataforma</h2>
-    <p class="sub reveal">Hoy toda la infraestructura corre en cuentas a mi nombre y la cubro yo desde el lanzamiento. Te lo dejo a la vista para que tengas el panorama completo al decidir.</p>
-    <div class="costos reveal">
-      <div class="costo"><span>Anthropic · la IA de la app</span><strong>200</strong></div>
-      <div class="costo"><span>Apify · Instagram y competidores</span><strong>100</strong></div>
-      <div class="costo"><span>Supabase · base de datos y archivos</span><strong>25</strong></div>
-      <div class="costo"><span>Vercel · hosting y automatizaciones</span><strong>20</strong></div>
-      <div class="costo"><span>Resend · emails de la app</span><strong>20</strong></div>
-      <div class="costo"><span>AssemblyAI · transcripción de llamadas y Formación</span><strong>~10</strong></div>
-      <div class="costo costo-total"><span>Plataformas, por mes</span><strong>~375 USD</strong></div>
-    </div>
-    <div class="terms terms-3">
-      <div class="term reveal"><h3>La versión entregada sigue siendo tuya</h3><p>Como dice el contrato, puedes seguir usando la plataforma tal como está. Lo que deja de estar cubierto son las plataformas de arriba, las correcciones y las mejoras.</p></div>
-      <div class="term reveal"><h3>La app de Meta ya verificada</h3><p>La conexión con Instagram usa una app de Meta que ya pasó la revisión. Una app nueva tiene que volver a pasarla, y ese proceso lleva su tiempo.</p></div>
-      <div class="term reveal"><h3>Plataformas que cambian</h3><p>Meta, Google, GoHighLevel y Apify actualizan sus sistemas sin aviso. Las 10 automatizaciones dependen de ellos, por eso alguien tiene que estar atento para adaptarlas a tiempo.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PLANES -->
-<section class="section" id="planes">
-  <div class="container">
-    <span class="eyebrow reveal">Planes</span>
-    <h2 class="reveal">Dos planes para seguir desde diciembre</h2>
-    <p class="sub reveal">Precios en USD. Pago mensual o trimestral por adelantado, con descuento. Puedes cambiar de plan con un mes de aviso.</p>
-    <div class="plans plans-2">
-      <article class="plan reveal">
-        <h3>Mantenimiento</h3>
-        <div class="price"><span class="num">1.000</span><small>USD / mes</small></div>
-        <p class="prepago">O <strong>2.000 USD por 3 meses</strong> pagando por adelantado: ahorras 1.000.</p>
-        <dl><dt>Correcciones</dt><dd>sin límite</dd><dt>Mejoras y funciones nuevas</dt><dd>no incluidas</dd></dl>
-        <ul>
-          <li>Todo lo construido funcionando, tal como está hoy</li>
-          <li>Revisión de la app, las automatizaciones y la sincronización de Instagram</li>
-          <li>Corrección de cualquier falla, todas las que aparezcan</li>
-          <li>Adaptación a los cambios de Meta, Google, GoHighLevel y Apify para que nada deje de funcionar</li>
-          <li>Parches de seguridad</li>
-          <li>Soporte técnico al equipo por Slack</li>
-        </ul>
-      </article>
-      <article class="plan plan-rec reveal">
-        <span class="tag">Recomendado</span>
-        <h3>Crecimiento</h3>
-        <div class="price"><span class="num">2.000</span><small>USD / mes</small></div>
-        <p class="prepago">O <strong>4.500 USD por 3 meses</strong> pagando por adelantado: ahorras 1.500.</p>
-        <dl><dt>Mejoras y actualizaciones</dt><dd>sin límite</dd><dt>Funcionalidades nuevas</dt><dd>incluidas</dd></dl>
-        <ul>
-          <li>Todo lo del plan Mantenimiento</li>
-          <li>Mejoras y actualizaciones de todo lo que ya existe</li>
-          <li>Desarrollo de funcionalidades nuevas, como Contenido, KPIs o Seguimiento de esta semana</li>
-          <li>Las automatizaciones de diciembre, como las notas de venta</li>
-          <li>Cada novedad llega al equipo explicada en Slack</li>
-          <li>Parte del equipo: una sesión al mes contigo y el equipo (60 min) para ver qué se hace a mano, qué automatizar y qué no se está usando</li>
-          <li>Revisión mensual del uso de la plataforma, con un informe corto de oportunidades de mejora</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- EXTRA -->
-<section class="section section-tight" id="extra">
-  <div class="container">
-    <div class="extra reveal">
-      <span class="tag">Se puede sumar</span>
-      <h3>Edición de video con Claude</h3>
-      <p>Una herramienta para editar los videos de Influenup con IA, y una formación para que tu equipo aprenda a editar con Claude: cortes, subtítulos y versiones para cada red, sin depender de un editor externo.</p>
-      <ul>
-        <li>Edición de video con Claude dentro de la plataforma</li>
-        <li>Formación práctica al equipo para editar con Claude</li>
-        <li>Se presupuesta aparte, según lo que necesite el equipo</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- CONDICIONES -->
-<section class="section" id="condiciones">
-  <div class="container">
-    <span class="eyebrow reveal">Condiciones</span>
-    <h2 class="reveal">Lo que entra y lo que no</h2>
-    <div class="terms">
-      <div class="term term-good reveal"><h3>Garantía</h3><p>Si algo falla por un error de mi código, lo arreglo sin coste.</p></div>
-      <div class="term reveal"><h3>Qué entra en cada plan</h3><p>Mantenimiento cubre que todo lo que existe funcione y se corrija. Mejoras, actualizaciones y funcionalidades nuevas entran solo en Crecimiento.</p></div>
-      <div class="term reveal"><h3>Costes de servicios</h3><p>Anthropic, Vercel, Supabase, Apify y AssemblyAI se facturan a coste, aparte del plan. Crecen con el número de clientes, no con el mantenimiento.</p></div>
-      <div class="term reveal"><h3>Soporte a clientes finales</h3><p>Las dudas de tus clientes las atiende tu equipo. Yo doy soporte técnico a Laura y Tomás.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CIERRE -->
-<section class="section closing" id="siguiente">
-  <div class="container">
-    <div class="closing-card reveal">
-      <span class="eyebrow">Próximo paso</span>
-      <h2>Elige el plan antes del 20 de noviembre</h2>
-      <p>Así no hay ningún corte el 1 de diciembre. A los tres meses revisamos juntos el precio y el alcance, según el uso real del servicio.</p>
-      <a class="btn btn-primary" href="#planes">Volver a los planes</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="container">Preparado por Juan Pablo Acosta · Nova Softwares · noviembre de 2026</div>
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
+</style>
+<footer>
+  <div class="wrap">Preparado por Juan Pablo Acosta · Nova Softwares · diciembre de 2026</div>
 </footer>
 
-<script src="main.js"></script>
 </body>
 </html>
