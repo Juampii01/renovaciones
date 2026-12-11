@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor de video, opciones</title>
+<meta name="claude:search" content="Opciones para ofrecer un editor de video a los clientes de Influenup: dónde vive, quién paga el uso, cómo se limita y cómo bajar el costo con plantillas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f8;--surface:#ffffff;--ink:#0d1214;--muted:#5b676b;--line:#e2e7e8;--blue:#0098d4;--mint:#8cfbdf;--mint-ink:#0a5c4a;--warn:#8a5a00;--warn-bg:#fff4d6;--display:'Poppins',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f10;--surface:#12181a;--ink:#eef3f4;--muted:#9aa8ab;--line:#222c2f;--blue:#38bdf0;--mint:#8cfbdf;--mint-ink:#8cfbdf;--warn:#ffd37a;--warn-bg:#2b2310}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+p,ul{margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:600 18px var(--display);display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 35%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;overflow-x:auto}
+.top nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+
+.hero{padding:64px 0 40px}
+.eyebrow{font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:14px 0 18px;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{max-width:62ch;color:var(--muted);font-size:18px}
+.note{margin-top:28px;background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;max-width:64ch}
+.note b{font-weight:600;margin-right:6px}
+
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(26px,4vw,36px);margin:10px 0 12px}
+.sec .sub{color:var(--muted);max-width:64ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:18px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.tag{align-self:flex-start;font:600 12px var(--display);padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--mint) 40%,transparent);color:var(--mint-ink)}
+.tag.alt{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.card.hl{border-color:color-mix(in srgb,var(--mint) 70%,var(--line))}
+.after{margin-top:16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);font-size:15px;max-width:72ch}
+.after b{color:var(--ink);font-weight:600}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font:600 13px var(--display);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mint);color:#06372c;margin-bottom:10px}
+.step h3{font-size:16px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--display);color:var(--muted);letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td{color:var(--muted)}
+td:first-child{color:var(--ink)}
+
+.todo{list-style:none;padding:0;display:grid;gap:10px;max-width:70ch}
+.todo li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:15px}
+.todo li b{color:var(--ink);font-weight:600}
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><span class="dot"></span>Influenup</a>
+  <nav aria-label="Secciones"><a href="#lugar">Dónde vive</a><a href="#gasto">Quién paga</a><a href="#limites">Límites y planes</a><a href="#costos">Bajar el costo</a><a href="#combinaciones">Combinaciones</a><a href="#falta">Qué falta</a></nav>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+  <span class="eyebrow">Propuesta · diciembre de 2026</span>
+  <h1>Un editor de video para <em>cada cliente</em></h1>
+  <p class="lead">Las posibilidades para ofrecerlo: dónde vive, quién paga el uso, cómo se limita y cómo mantener el costo bajo. La idea es que ustedes evalúen qué conviene más.</p>
+  <div class="note"><b>Condición de partida.</b>El editor funciona de forma autónoma: cada cliente edita sus videos solo, sin depender de nadie del equipo.</div>
+  <div class="note" style="margin-top:12px"><b>Todavía sin precios.</b>Esto es un abanico de opciones, no una decisión tomada. Primero hay que elegir el camino y medir cuánto cuesta producir un video.</div>
+</div></section>
+
+<section class="sec" id="lugar"><div class="wrap">
+  <span class="eyebrow">Decisión 1</span>
+  <h2>Dónde vive el editor</h2>
+  <p class="sub">Hay tres caminos. En los dos últimos, el cliente puede conversar con Claude dentro del propio editor para pedir mejores videos.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="tag warn">No retiene</span>
+      <h3>Enseñarles a usarlo en su Claude</h3>
+      <p>Se les explica cómo editar con su propia cuenta de Claude.</p>
+      <ul><li>Lo más simple de poner en marcha.</li><li>No genera retención: con el editor dentro de su Claude, los clientes terminan yéndose.</li></ul>
+    </article>
+    <article class="card">
+      <span class="tag alt">Producto propio</span>
+      <h3>Una plataforma aparte</h3>
+      <p>Una plataforma dedicada al editor, con su propia entrada.</p>
+      <ul><li>Se puede ofrecer también a quien todavía no usa Influenup.</li><li>Es un sistema más para mantener y para que el cliente recuerde.</li></ul>
+    </article>
+    <article class="card hl">
+      <span class="tag">Más retención</span>
+      <h3>Dentro de Influenup</h3>
+      <p>El editor como un módulo más de la plataforma que ya usan.</p>
+      <ul><li>Todo en un solo lugar, con un solo ingreso.</li><li>El cliente tiene un motivo más para quedarse en la plataforma.</li></ul>
+    </article>
+  </div>
+  <p class="after"><b>En las dos últimas</b> el cliente conversa con Claude desde el editor: le pide cambios, ajustes y mejoras sobre el video que está armando.</p>
+</div></section>
+
+<section class="sec" id="gasto"><div class="wrap">
+  <span class="eyebrow">Decisión 2</span>
+  <h2>Quién paga el gasto de uso</h2>
+  <p class="sub">Editar con Claude consume tokens, y eso tiene un costo real por cada video. Hay dos formas de repartirlo.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>El cliente paga por el acceso</h3>
+      <p>Cada cliente paga por usar el editor, y ese pago cubre el consumo.</p>
+      <ul><li>El costo de uso no recae en nosotros.</li><li>Es más fácil de sostener si el uso crece mucho.</li></ul>
+    </article>
+    <article class="card">
+      <h3>Nosotros nos hacemos cargo, con un límite</h3>
+      <p>El editor viene incluido, y el uso tiene un tope por cliente.</p>
+      <ul><li>Se siente como un beneficio incluido.</li><li>Sin tope el gasto no tiene techo, por eso el límite es obligatorio.</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="limites"><div class="wrap">
+  <span class="eyebrow">Decisión 3</span>
+  <h2>Cómo se limita y cómo se escala</h2>
+  <p class="sub">Sea quien sea el que paga, hace falta una regla clara de cuánto se puede usar. Estas son las formas posibles, y se pueden combinar.</p>
+  <div class="grid">
+    <article class="card"><h3>Planes por cantidad de videos</h3><p>Más videos, plan más caro. Cada cliente elige el que necesita.</p></article>
+    <article class="card"><h3>Tope de videos por día</h3><p>Un límite fijo, por ejemplo 10 o 15 videos por día. Simple de entender.</p></article>
+    <article class="card"><h3>Tope de gasto por día</h3><p>Un límite en dólares gastados por día. Protege el costo directamente.</p></article>
+    <article class="card"><h3>Tope de tokens por día</h3><p>Un límite en tokens. Sirve para estimar cuántos videos entran por día.</p></article>
+    <article class="card hl"><h3>Pagar por más acceso</h3><p>El cliente que necesita más videos paga un plan mayor en lugar de toparse con el límite.</p></article>
+  </div>
+  <p class="after"><b>Una lectura.</b> El tope en dólares o tokens protege el costo, y el tope en videos es más fácil de explicarle al cliente. Se pueden combinar: un número de videos por día, con un tope de gasto de respaldo.</p>
+</div></section>
+
+<section class="sec" id="costos"><div class="wrap">
+  <span class="eyebrow">Costo</span>
+  <h2>Bajar el costo con plantillas</h2>
+  <p class="sub">La forma más directa de gastar pocos tokens: que Claude no arme todo desde cero, sino que parta de plantillas ya hechas y las adapte.</p>
+  <div class="flow">
+    <div class="step"><h3>Plantillas armadas</h3><p>Se crean de antemano los estilos y estructuras de video.</p></div>
+    <div class="step"><h3>Claude edita sobre ellas</h3><p>Aplica la plantilla al video del cliente, con todo ya resuelto.</p></div>
+    <div class="step"><h3>Ajustes a medida</h3><p>Después se le hacen modificaciones, sin rehacer el trabajo.</p></div>
+  </div>
+  <p class="after"><b>Para qué.</b> Que el gasto de tokens sea mínimo en cada video, porque lo más pesado ya viene armado.</p>
+</div></section>
+
+<section class="sec" id="combinaciones"><div class="wrap">
+  <span class="eyebrow">Cómo se combinan</span>
+  <h2>Ejemplos de combinaciones</h2>
+  <p class="sub">Son solo ejemplos para ver cómo encajan las decisiones. Hay más combinaciones posibles.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Combinación</th><th>Dónde vive</th><th>Quién paga</th><th>Cómo se limita</th></tr></thead>
+    <tbody>
+      <tr><td>Incluido en Influenup</td><td>Dentro de Influenup</td><td>Nosotros</td><td>Tope de videos por día</td></tr>
+      <tr><td>Planes de videos</td><td>Dentro de Influenup</td><td>El cliente, por plan</td><td>Según el plan elegido</td></tr>
+      <tr><td>Producto aparte</td><td>Plataforma aparte</td><td>El cliente, por plan</td><td>Planes con tope de gasto</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec" id="falta"><div class="wrap">
+  <span class="eyebrow">Próximos pasos</span>
+  <h2>Qué falta definir</h2>
+  <ul class="todo">
+    <li><b>Dónde vive.</b> Dentro de Influenup, como plataforma aparte, o una combinación.</li>
+    <li><b>Quién paga.</b> El cliente por acceso, o nosotros con un tope por cliente.</li>
+    <li><b>Cómo se limita.</b> Por videos por día, por gasto o tokens, o por plan.</li>
+    <li><b>Cuánto cuesta producir un video.</b> Es el número que falta para fijar topes y precios; se mide con plantillas reales.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Propuesta de trabajo, diciembre de 2026. Sin precios definidos.</div></footer>
+</body>
+</html>
