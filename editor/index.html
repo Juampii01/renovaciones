@@ -70,13 +70,19 @@ td:first-child{color:var(--ink)}
 .todo{list-style:none;padding:0;display:grid;gap:10px;max-width:70ch}
 .todo li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:15px}
 .todo li b{color:var(--ink);font-weight:600}
+.meter{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;max-width:520px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.meter .row b{font:600 20px var(--display);color:var(--ink)}
+.bar{height:10px;border-radius:99px;background:var(--line);margin:12px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;border-radius:99px;background:var(--mint)}
+.meter small{color:var(--muted);font-size:13px}
 footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><span class="dot"></span>Influenup</a>
-  <nav aria-label="Secciones"><a href="#lugar">Dónde vive</a><a href="#gasto">Quién paga</a><a href="#limites">Límites y planes</a><a href="#costos">Bajar el costo</a><a href="#combinaciones">Combinaciones</a><a href="#falta">Qué falta</a></nav>
+  <nav aria-label="Secciones"><a href="#lugar">Dónde vive</a><a href="#gasto">Quién paga</a><a href="#limites">Límites y planes</a><a href="#tokens">Cobro en tokens</a><a href="#costos">Bajar el costo</a><a href="#combinaciones">Combinaciones</a><a href="#falta">Qué falta</a></nav>
 </div></header>
 
 <section class="hero" id="inicio"><div class="wrap">
@@ -146,6 +152,25 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
   <p class="after"><b>Una lectura.</b> El tope en dólares o tokens protege el costo, y el tope en videos es más fácil de explicarle al cliente. Se pueden combinar: un número de videos por día, con un tope de gasto de respaldo.</p>
 </div></section>
 
+<section class="sec" id="tokens"><div class="wrap">
+  <span class="eyebrow">Propuesta de cobro</span>
+  <h2>Un saldo de tokens que baja a medida que se edita</h2>
+  <p class="sub">Cada cliente tiene un paquete de tokens, por ejemplo 1.000. Cada video que edita descuenta tokens y el saldo va bajando de 1.000 hacia 0. Todo el consumo está a la vista.</p>
+  <div class="grid">
+    <article class="card hl"><h3>Saldo siempre visible</h3><p>El cliente ve cuántos tokens le quedan, como una cuenta regresiva.</p></article>
+    <article class="card"><h3>Cada edición muestra su gasto</h3><p>Al terminar un video, ve cuántos tokens costó. Así sabe qué ediciones le salen más caras y cuáles más baratas.</p></article>
+    <article class="card"><h3>Avisos y tope</h3><p>Se le avisa cuando se acerca al final. Al llegar a 0, la edición con IA se pausa hasta que amplíe.</p></article>
+    <article class="card"><h3>Ampliar el plan</h3><p>Si necesita más, consulta para sumar tokens. Sin sorpresas en la cuenta.</p></article>
+  </div>
+  <div class="meter" aria-label="Ejemplo ilustrativo del saldo de tokens">
+    <div class="row"><span>Saldo del mes</span><b>720 / 1.000 tokens</b></div>
+    <div class="bar"><i></i></div>
+    <small>Ejemplo ilustrativo de cómo se vería la cuenta regresiva.</small>
+  </div>
+  <p class="after"><b>Qué paga el cliente.</b> Los tokens que usa y un extra por tener la plataforma. Ese extra ayuda a Influenup a cubrir sus costos de software; el objetivo no es ganar dinero con la edición.</p>
+  <p class="after"><b>Por qué tokens.</b> Es una unidad propia de la plataforma, más fácil de seguir que dólares o que una cantidad de videos, y deja el gasto totalmente transparente.</p>
+</div></section>
+
 <section class="sec" id="costos"><div class="wrap">
   <span class="eyebrow">Costo</span>
   <h2>Bajar el costo con plantillas</h2>
@@ -179,6 +204,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
     <li><b>Dónde vive.</b> Dentro de Influenup, como plataforma aparte, o una combinación.</li>
     <li><b>Quién paga.</b> El cliente por acceso, o nosotros con un tope por cliente.</li>
     <li><b>Cómo se limita.</b> Por videos por día, por gasto o tokens, o por plan.</li>
+    <li><b>Cuántos tokens incluye cada plan.</b> El tamaño del paquete y cuántos tokens gasta un video típico.</li>
     <li><b>Cuánto cuesta producir un video.</b> Es el número que falta para fijar topes y precios; se mide con plantillas reales.</li>
   </ul>
 </div></section>
