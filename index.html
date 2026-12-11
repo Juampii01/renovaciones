@@ -87,19 +87,68 @@ a{color:var(--blue)}
 </div></section>
 
 <style>
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;align-items:start}
-.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
-.shot figcaption{padding:14px 16px;font-size:14px;color:var(--muted)}
-.shot figcaption b{display:block;color:var(--ink);font:600 15px var(--display);margin-bottom:2px}
+.mp{margin-bottom:36px}
+.mp h3,.gal h3{font-size:20px;margin-bottom:12px}
+.mrow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.mf{position:relative;margin:0;background:#0b0f10;border:1px solid var(--line);border-radius:14px;padding:44px 18px 18px;flex:0 0 auto}
+.mf img{display:block;width:230px;height:auto}
+.mf.new{border-color:color-mix(in srgb,var(--mint) 70%,var(--line))}
+.lbl{position:absolute;top:10px;left:10px;font:600 12px var(--display);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
+.mf.new .lbl{background:var(--mint);color:#06372c}
+.mrow .cap{flex:1 1 260px;color:var(--muted);font-size:15px;max-width:44ch;align-self:center}
+.priv{font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:28px}
+.gal{margin-top:12px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:40px}
+.g{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.g img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.g figcaption{padding:10px 14px;font:600 14px var(--display)}
 </style>
 <section class="sec" id="pantallas"><div class="wrap">
-  <span class="eyebrow">Pantallas</span>
-  <h2>Así se ve la nueva estética</h2>
-  <p class="sub">Capturas reales de la copia de prueba, con datos de ejemplo. Voy a ir sumando el resto de las pantallas a medida que se pasen a esta estética.</p>
-  <div class="shots">
-    <figure class="shot"><img src="capturas/nueva-panel-equipo.jpg" alt="Panel del equipo con la lista de clientes y el menú lateral agrupado" width="1568" height="744" loading="lazy"><figcaption><b>Panel del equipo</b>Lista de clientes, con cuotas y urgencia de cobro. El menú lateral queda agrupado en cinco bloques.</figcaption></figure>
-    <figure class="shot"><img src="capturas/nueva-vista-cliente.jpg" alt="Vista del cliente con su próximo paso, su recorrido y sus números" width="1568" height="744" loading="lazy"><figcaption><b>Vista del cliente</b>Su próximo paso, su recorrido y sus números en una sola pantalla.</figcaption></figure>
+  <span class="eyebrow">Antes y después</span>
+  <h2>El menú, lado a lado</h2>
+  <p class="sub">Es donde está la diferencia más clara. A la izquierda, el menú de la plataforma actual completo; a la derecha, el de la nueva versión.</p>
+  <p class="priv">Del menú actual se muestra solo la barra lateral, sin datos de clientes.</p>
+    <div class="mp"><h3>Panel del equipo</h3>
+      <div class="mrow">
+        <figure class="mf"><span class="lbl">Antes</span><img src="capturas/menu-antes-equipo.png" alt="Menú lateral del panel del equipo en la plataforma actual, con submenús desplegados" loading="lazy"></figure>
+        <figure class="mf new"><span class="lbl">Después</span><img src="capturas/menu-despues-equipo.png" alt="Menú lateral del panel del equipo en la nueva versión, agrupado en cinco bloques" loading="lazy"></figure>
+        <p class="cap">Hoy son 10 secciones y varias abren submenús: Clientes se despliega en 8 entradas y Equipo en 5. En la nueva versión son 12 entradas agrupadas en 5 bloques, todas visibles sin desplegar nada.</p>
+      </div></div>
+    <div class="mp"><h3>Vista del cliente</h3>
+      <div class="mrow">
+        <figure class="mf"><span class="lbl">Antes</span><img src="capturas/menu-antes-cliente.png" alt="Menú lateral del cliente en la plataforma actual, con 18 entradas" loading="lazy"></figure>
+        <figure class="mf new"><span class="lbl">Después</span><img src="capturas/menu-despues-cliente.png" alt="Menú lateral del cliente en la nueva versión, con 10 entradas" loading="lazy"></figure>
+        <p class="cap">Hoy el menú del cliente tiene 18 entradas repartidas en 6 grupos, y hay que desplazarse para verlas todas. En la nueva versión son 10 entradas que entran en pantalla de una vez.</p>
+      </div></div>
+  </div>
+</section>
+
+<section class="sec" id="galeria"><div class="wrap">
+  <span class="eyebrow">Pantalla por pantalla</span>
+  <h2>La nueva estética, en todas sus pantallas</h2>
+  <p class="sub">Capturas reales de la copia de prueba, con datos de ejemplo. Algunas pantallas aparecen vacías porque la copia no tiene datos cargados.</p>
+  <div class="gal">
+    <h3>Panel del equipo</h3>
+    <div class="gg">
+      <figure class="g"><img src="capturas/nueva-equipo-clientes.jpg" alt="Clientes en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Clientes</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-aprobaciones.jpg" alt="Aprobaciones en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Aprobaciones</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-informes.jpg" alt="Informes en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Informes</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-contenido.jpg" alt="Contenido en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Contenido</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-redes.jpg" alt="Redes propias en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Redes propias</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-ventas.jpg" alt="Ventas en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Ventas</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-trabajo.jpg" alt="Trabajo en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Trabajo</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-dinero.jpg" alt="Dinero en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Dinero</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-formacion.jpg" alt="Formación en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Formación</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-equipo-biblioteca.jpg" alt="Biblioteca en la nueva versión (panel del equipo)" width="1098" height="521" loading="lazy"><figcaption>Biblioteca</figcaption></figure>
+    </div>
+    <h3>Vista del cliente</h3>
+    <div class="gg">
+      <figure class="g"><img src="capturas/nueva-cliente-inicio.jpg" alt="Inicio en la nueva versión (vista del cliente)" width="1098" height="521" loading="lazy"><figcaption>Inicio</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-cliente-resultados.jpg" alt="Resultados en la nueva versión (vista del cliente)" width="1098" height="521" loading="lazy"><figcaption>Resultados</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-cliente-instagram.jpg" alt="Instagram en la nueva versión (vista del cliente)" width="1098" height="521" loading="lazy"><figcaption>Instagram</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-cliente-guiones.jpg" alt="Contenido en la nueva versión (vista del cliente)" width="1098" height="521" loading="lazy"><figcaption>Contenido</figcaption></figure>
+      <figure class="g"><img src="capturas/nueva-cliente-alertas.jpg" alt="Alertas en la nueva versión (vista del cliente)" width="1098" height="521" loading="lazy"><figcaption>Alertas</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
